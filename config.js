@@ -1,4 +1,4 @@
-// Public, restricted configuration only. Keep private secrets out of this file.
+// Public, restricted configuration only. Private API and AI secrets must never be committed.
 window.YT_KEY = '';
 window.G_CLIENT_ID = '397064827140-cq7cuds3ki95akv57v9bjuqcs43959o3.apps.googleusercontent.com';
 window.EPISODE_API_URL = '';
