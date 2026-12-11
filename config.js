@@ -1,5 +1,5 @@
 // Public, restricted configuration only. Keep private secrets out of this file.
-window.YT_KEY = 'AIzaSyCgXJzFOg8u2a7OmGeZfRuhgWkmZ0ZKO5k';
+window.YT_KEY = '';
 window.G_CLIENT_ID = '397064827140-cq7cuds3ki95akv57v9bjuqcs43959o3.apps.googleusercontent.com';
 window.EPISODE_API_URL = '';
 window.LOG_URL = '';
