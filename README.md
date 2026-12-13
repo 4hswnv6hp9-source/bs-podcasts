@@ -24,36 +24,17 @@ variables → Actions** to enable the corresponding providers:
 The workflow can run with either provider configured. Do not commit these
 credentials or add them to the browser-facing `config.js`.
 
-## Episode endpoint
+## Transcripts and study tools
 
-POST JSON:
-
-```json
-{"episodeId":"id","source":"youtube|rss","url":"","title":"","language":"en"}
-```
-
-Return:
-
-```json
-{"transcript":[{"start":0,"end":6,"text":""}],"summary":{"overview":"","keyPoints":[],"remember":"","vocabulary":[]},"availability":{"transcript":true,"summary":true}}
-```
-
-The frontend shows unavailable states and never invents content.
-
-## Cloudflare Worker deployment
-
-The included `worker/episode-content.js` is an endpoint skeleton. Add a KV namespace or provider adapter and bind secrets with Wrangler:
-
-```bash
-npm install -g wrangler
-wrangler login
-wrangler secret put AI_API_KEY
-wrangler secret put TRANSCRIPT_PROVIDER_KEY
-wrangler deploy worker/episode-content.js --name bs-podcasts-api
-```
-
-Set `window.EPISODE_API_URL` to the deployed HTTPS endpoint. No AI or transcript provider is activated until credentials and an authorised provider are configured.
+The catalog includes transcripts only when a podcast publisher supplies one.
+The app shows an extractive summary and transcript-based vocabulary in context
+for those episodes; it does not generate or invent transcripts or AI content.
+Vocabulary links open Wiktionary. Episodes without a publisher transcript show
+the publisher description when available and explain why the study tools are
+unavailable. The YouTube Data API key used for discovery does not grant access
+to YouTube captions.
 
 ## Deployment and testing
 
-Push `main` to GitHub Pages. Service worker cache is `bsp-v6`. The RSS, Apple/iTunes discovery, Google sign-in, favourites, history and playback flows remain available without YouTube or AI configuration.
+Push `main` to GitHub Pages. The service worker cache is `bsp-v8`. Podcast
+discovery and playback continue to work without AI credentials.
