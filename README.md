@@ -11,6 +11,19 @@ Set public values in `config.js`:
 
 Never place AI keys or private provider credentials in `config.js`.
 
+## Podcast catalog
+
+The `Update catalog` workflow builds `data/catalog.json` daily or on demand. Add
+the following repository Actions secrets under **Settings → Secrets and
+variables → Actions** to enable the corresponding providers:
+
+- `YOUTUBE_API_KEY`
+- `PODCASTINDEX_KEY`
+- `PODCASTINDEX_SECRET`
+
+The workflow can run with either provider configured. Do not commit these
+credentials or add them to the browser-facing `config.js`.
+
 ## Episode endpoint
 
 POST JSON:
